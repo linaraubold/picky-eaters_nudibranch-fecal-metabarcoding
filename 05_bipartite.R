@@ -8,7 +8,7 @@ install.packages("bipartite")
 library(bipartite)
 library(viridis)
 
-# Load the table with relative read abundances of each phylum for each species. Enter your respective path to 01_phylum.csv (file available at LINK)
+# Load the table with relative read abundances of each phylum for each species. Enter your respective path to 01_phylum.csv (file available at https://zenodo.org/records/25569991)
 
 phylum <- read.csv("/path/to/01_phylum.csv", row.names = 1, check.names = FALSE)
 
