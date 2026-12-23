@@ -1,0 +1,19 @@
+Filtering out human reads from our demultiplexed, paired-end merged and primer trimmed reads using BBduk
+(1) Create a conda environment with BBmap v. 40.06, this includes bbduk
+(2) run the code below
+(3) move forward to APSCALE with reads in /03_out/clean/
+
+
+for f in ./sequence-directory/*.effective.fastq.gz; do
+  s=${f%.effective.fastq.gz}
+
+bbduk.sh in="$f" \
+ref=./00_human_coi.fasta \
+k=31 \
+hdist=0 \
+mincovfraction=0.9 \
+out=./03_out/clean/${s}_clean.fastq.gz \
+outm=./03_out/human/${s}_human.fastq.gz \
+stats=logs/${s}_stats.txt
+
+done
