@@ -3,7 +3,7 @@
 library(vegan)
 library(readr)
 
-#load data; files provided at LINK
+#load data; files provided at https://zenodo.org/records/25569991
 
 phyB <- read_csv("/path/to/PHY_berghia-wt.csv")
 phyS <- read_csv("/path/to/PHY_spurilla.csv")
