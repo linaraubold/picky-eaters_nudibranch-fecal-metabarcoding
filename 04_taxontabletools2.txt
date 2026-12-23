@@ -1,0 +1,95 @@
+(1) Before starting: install Taxontabletools2 version 2.3.0 in a Conda environment; activate the environment
+(2) Taxontabletools2 runs interactively through a web-based GUI. To start the process, run the following command:
+
+taxontabletools2
+
+(3) Follow this step-by-step guide for data processing and visualization within the Taxontabletools2 interface:
+
+3.1) Starting a TTT Project
+
+- Indicate path to a directory called "TTT_projects"
+- Under Project folders > Enter name of project: enter the name of your TTT project, click "Create new TTT project"
+- Then select your TTT project under Project folders > Select a TTT project
+- Click: "Open active project" (this will open a folder with the project directory)
+
+IN THE OPENED FOLDER FOR YOUR TTT PROJECT:
+- From APSCALE and BOLDigger3 add the following two files into the Import folder of your TTT project
+  1) your_apscale_project/11_read_table/data/0_PROJECT-NAME_sequence_read_table_part_0.xlsx
+  2) your_apscale_project/11_read_table/data/boldigger3_data/0_PROJECT-NAME_sequences_identification_result.xlsx
+
+3.2) Creating a TaxonTable
+
+IN TTT INTERFACE:
+- Create Taxon Table > Select read table:
+  - choose "APSCALE" as Import Format
+  - select 0_PROJECT-NAME_sequence_read_table_part_0.xlsx as Read Table
+
+- Create Taxon Table > Select Taxonmy Table:
+  -choose "BOLDigger" as Import Format
+  - select 0_PROJECT-NAME_sequences_identification_result.xlsx as Taxonomy Table
+
+- Click "Create Taxon Table"
+
+This should generate a message stating that the Taxon Table was saved to your TTT project directory
+you can double check this in your TTT project folder inside TaXon_tables
+
+- Click "Open Active Project again"
+- Make sure your first Taxon Table (_taxon_table.xlsx) is selected and press "Load Table"
+
+3.3) Applying a read-based filter:
+
+- Scroll down to Table Processing > Read-based Filter
+- Select Filter ESVs based on: Relative Reads; Per Sample (column); Relative Read Threshold (%): 1
+- Click on "Apply read-based filter"
+
+This will gernerate two messages: how many IDs were removed in yellow and thet the filtered Taxontabel was saved
+
+I then go into the TTT project folder to re-name the filtered Taxon Table from _taxon_table_read-filter.xlsx to _taxon_table_read-filter_1p.xlsx to indicate the filtering threshold that was applied.
+
+3.4) Applying taxonomy filters:
+
+- select possible non-target or contaminant taxa to filter out of the dataset and the most suitable taxonomic filtering levels to select, here:
+
+  For Berghia new, wt: dataset:
+    -Class: Insecta, Gastropoda, Peronosporea, Alphaproteobacteria, no-match
+  For Berghia degr:
+    - Class: Insecta, Gastropoda, Peronosporea, no-match
+  For cladobranchia dataset:
+    -Phylum: Arthropoda, Mollusca
+  For Corambe:
+    - Phylum: Ascomycota, Chlorophyta, Mucoromycota, Oomycota, Pseudomonadota, no-match
+    - Class: Collembola, Insecta
+    - Order: Doridida 
+
+IN THE SIDE BAR:
+- Click Taxon Tables > "Refresh Available Tables"
+- Select _taxon_table_read-filter_1p_.xlsx and Load this table
+
+IN MAIN INTERFACE:
+- Scroll down to Table Processing > Taxonomic Filter
+- Select Taxonomic Level: [Taxonomic level to filter at]
+- Select an Action: Remove
+- Select Taxa: [Taxa to remove]
+- Click: "Apply Taxonomy filter"
+
+This will generate a new Taxon Table, the taxonomic level at which you filtered will be listed in the name of the table, for example: _taxon_table_read-filter_1p_phylum.xlsx
+
+IN THE SIDE BAR:
+- Click Taxon Tables > "Refresh Available Tables"
+- Select read- and taxonomy-filtered Taxon Table and load this table
+
+3.5) Data visualization:
+
+IN SIDE BAR:
+- Scroll all the way down: select a Color scale, I use agsunset; click "save settings"
+
+IN MAIN INTERFACE:
+- Scroll down to Read Proportions > Read Distribution Diagram
+- Select Taxonomic Level: "Phylum"; Leave all else as is
+- Click: generate read distribution diagram
+
+This will generate a bar plot with your samples; the plots will also be saved in you TTT project. Make sure to move the plots into their own folder if you want to try other colors and keep these plots, they will otherwise be overwritten.
+
+_____________________________________
+
+If you want to change the order in which samples are presented in the plot, you can change the order in the taxon table file manually, reload and re-generate the plots.
