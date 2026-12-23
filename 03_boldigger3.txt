@@ -1,6 +1,6 @@
 (1) Before starting: install BOLDigger3 version 3.0.0 in a Conda environment; activate the environment
 
-(2) Place BOLD database used in this analysis in path/to/directory/of/boldigger3/ref_db/BOLD_Public.15-May-2026.ddb Available at: LINK; unzip before use
+(2) Place BOLD database used in this analysis in path/to/directory/of/boldigger3/ref_db/BOLD_Public.15-May-2026.ddb Available at: https://zenodo.org/records/25569991; unzip before use
 
 cd path/to/directory/for/apscale/projects
 boldigger3 identify ./PROJECT_NAME_apscale/11_read_table/data/0_PROJECT_NAME_sequences.fasta path/to/directory/of/boldigger3/ref_db/00_BOLD_Public.15-May-2026.ddb  --db 2 --mode 3
