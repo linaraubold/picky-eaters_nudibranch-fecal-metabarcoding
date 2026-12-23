@@ -1,0 +1,10 @@
+Make sure you have run and followed the instructions in 01_apscale_create.txt
+
+apscale --run_apscale ./PROJECT_NAME          # this will fail but it will create a project report file, which the following steps depend on
+apscale --quality_filtering ./PROJECT_NAME
+apscale --dereplication ./PROJECT_NAME
+apscale --denoising ./PROJECT_NAME
+
+cp ./07_denoising/data/*.fasta.gz ./10_nc_removal/data
+
+apscale --generate_read_table ./PROJECT_NAME
