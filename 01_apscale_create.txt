@@ -1,0 +1,12 @@
+(1) Before starting: install APSCALE version 4.3.0 in a Conda environment; activate the environment
+
+cd path/to/directory/for/apscale/projects
+
+apscale --create_project PROJECT_NAME          #one project per separately analyzed dataset. Here: (1) Berghia stepahnieae, (2) Spurilla dupontae, Phidiana lynceus, and Cratena sp., and (3) Corambe obscura
+
+Afterwards:
+(1) Paste demultiplexed, PE-merged and primer-trimmed data read data into ./PROJECT_NAME_apscale/04_primer_trimming/data
+(2) Adjust settings in Settings_PROJECT_NAME.xlsx 
+- 05_quality_filtering: set min length to 303 and max length to 323
+- 07_denoising: set threshold type to "power law", delete "4" in size threshold [absolute nr / %]
+- retain all other default settings
